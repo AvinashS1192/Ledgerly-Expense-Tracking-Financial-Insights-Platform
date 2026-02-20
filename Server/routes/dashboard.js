@@ -1,6 +1,6 @@
 const express = require("express");
 const recurring = require("../middleware/recurringMiddleware");
-const authMiddleware = require("../middleware/authMiddleware");
+const { protect } = require("../middleware/authMiddleware");
 const {
   getCategoryStats,
   getExpenseStats,
@@ -9,8 +9,8 @@ const {
 
 const router = express.Router();
 
-router.get("/category", authMiddleware, recurring, getCategoryStats);
-router.get("/expense", authMiddleware, getExpenseStats);
-router.get("/trend", authMiddleware, getSpendingTrend);
+router.post("/category", protect, recurring, getCategoryStats);
+router.post("/expense", protect, getExpenseStats);
+router.post("/trend", protect, getSpendingTrend);
 
 module.exports = router;

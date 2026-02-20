@@ -2,13 +2,13 @@ const Transaction = require("../models/Transaction");
 
 const getCategoryStats = async (req, res) => {
   try {
-    const userId = req.user._id;
+    const userId = req.user.id;
     let dateFrom = req.body.dateFrom;
     if (!dateFrom) {
       const now = new Date();
       dateFrom = new Date(now.getFullYear(), now.getMonth(), 1);
     }
-    const dateTo = req.body.dateTo ? new Date(req.body.dateTo) : new Date.now();
+    const dateTo = req.body.dateTo ? new Date(req.body.dateTo) : new Date();
 
     const filter = {
       user: userId,
@@ -27,31 +27,27 @@ const getCategoryStats = async (req, res) => {
       { $sort: { total: -1 } },
     ]);
 
-    res
-      .status(200)
-      .json({
-        message: "Category stats retrieved successfully",
-        data: categoryStats,
-      });
+    res.status(200).json({
+      message: "Category stats retrieved successfully",
+      data: categoryStats,
+    });
   } catch (error) {
     console.error("Error fetching category stats:", error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to retrieve category stats",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Failed to retrieve category stats",
+      error: error.message,
+    });
   }
 };
 const getExpenseStats = async (req, res) => {
   try {
-    const userId = req.user._id;
+    const userId = req.user.id;
     let dateFrom = req.body.dateFrom;
     if (!dateFrom) {
       const now = new Date();
       dateFrom = new Date(now.getFullYear(), now.getMonth(), 1);
     }
-    const dateTo = req.body.dateTo ? new Date(req.body.dateTo) : new Date.now();
+    const dateTo = req.body.dateTo ? new Date(req.body.dateTo) : new Date();
 
     const filter = {
       user: userId,
@@ -66,26 +62,22 @@ const getExpenseStats = async (req, res) => {
         },
       },
     ]);
-    res
-      .status(200)
-      .json({
-        message: "Expense stats retrieved successfully",
-        data: expenseStats,
-      });
+    res.status(200).json({
+      message: "Expense stats retrieved successfully",
+      data: expenseStats,
+    });
   } catch (error) {
     console.error("Error fetching expense stats:", error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to retrieve expense stats",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Failed to retrieve expense stats",
+      error: error.message,
+    });
   }
 };
 
 const getSpendingTrend = async (req, res) => {
   try {
-    const userId = req.user._id;
+    const userId = req.user.id;
     const now = new Date();
     const currentYear = now.getFullYear();
 
@@ -104,8 +96,9 @@ const getSpendingTrend = async (req, res) => {
     if (groupBy === "month") {
       groupStage = {
         $group: {
-          _id: { $month: "$date" },
-          monthNumber: { $first: { $month: "$date" } },
+          _id: { $dateToString: { format: "%Y-%m", date: "$date" } },
+          monthNumber: { $month: "$date" },
+          year: { $year: "$date" },
           total: { $sum: "$amount" },
           count: { $sum: 1 },
         },
