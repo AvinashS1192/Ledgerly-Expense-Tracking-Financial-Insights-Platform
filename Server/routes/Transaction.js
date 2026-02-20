@@ -1,4 +1,5 @@
 const express = require("express");
+const recurring = require("../middleware/recurringMiddleware");
 const router = express.Router();
 const {
   createTransaction,
@@ -16,6 +17,6 @@ router.post(
   createTransaction,
 );
 
-router.get("/transactions", authMiddleware, getTransactions);
+router.get("/transactions", authMiddleware, recurring, getTransactions);
 router.put("/transactions/:id", authMiddleware, updateTransaction);
 router.delete("/transactions/:id", authMiddleware, deleteTransaction);

@@ -12,7 +12,7 @@ const createTransaction = async (req, res) => {
       type,
       frequency,
     } = req.body;
-    let nextOccurance = null;
+    let nextOccurrence = null;
     const userId = req.user.id;
 
     const monthlySpend = req.body.monthlySpend || 0;
@@ -34,20 +34,20 @@ const createTransaction = async (req, res) => {
 
     switch (frequency) {
       case "daily":
-        nextOccurance = new Date(date);
-        nextOccurance.setDate(nextOccurance.getDate() + 1);
+        nextOccurrence = new Date(date);
+        nextOccurrence.setDate(nextOccurrence.getDate() + 1);
         break;
       case "weekly":
-        nextOccurance = new Date(date);
-        nextOccurance.setDate(nextOccurance.getDate() + 7);
+        nextOccurrence = new Date(date);
+        nextOccurrence.setDate(nextOccurrence.getDate() + 7);
         break;
       case "monthly":
-        nextOccurance = new Date(date);
-        nextOccurance.setMonth(nextOccurance.getMonth() + 1);
+        nextOccurrence = new Date(date);
+        nextOccurrence.setMonth(nextOccurrence.getMonth() + 1);
         break;
       case "yearly":
-        nextOccurance = new Date(date);
-        nextOccurance.setFullYear(nextOccurance.getFullYear() + 1);
+        nextOccurrence = new Date(date);
+        nextOccurrence.setFullYear(nextOccurrence.getFullYear() + 1);
         break;
     }
 
@@ -60,7 +60,7 @@ const createTransaction = async (req, res) => {
       type,
       isrecurring,
       frequency,
-      nextOccurance,
+      nextOccurrence,
     });
     await transaction.save();
     res.status(201).json({
